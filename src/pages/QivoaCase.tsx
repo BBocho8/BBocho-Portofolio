@@ -199,8 +199,8 @@ const QivoaCase = () => {
 								loading="lazy"
 								className="block w-full rounded-xl shadow-lg"
 							/>
-							<MarkLayer viewBox="0 0 1200 1067" weight={5} d="M 640 950 C 610 952, 580 960, 552 972" className="hidden sm:block">
-								<ellipse cx="322" cy="988" rx="222" ry="20" fill="none" stroke="#72FFC9" strokeWidth="5" />
+							<MarkLayer viewBox="0 0 1200 1067" weight={5} d="M 640 950 C 610 952, 570 960, 530 976" className="hidden sm:block">
+								<rect x="126" y="967" width="392" height="32" rx="8" fill="none" stroke="#72FFC9" strokeWidth="4" />
 							</MarkLayer>
 							<Mark className="left-[53%] top-[85.5%] hidden sm:block">
 								<MarkText>Streamed to disk</MarkText>
