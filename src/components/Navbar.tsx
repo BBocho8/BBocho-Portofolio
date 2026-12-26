@@ -32,7 +32,7 @@ const Navbar = ({ base = "" }: NavbarProps) => {
 			<nav className="container-page flex h-[72px] items-center justify-between border-b border-white/[0.08] lg:h-[88px]">
 				<a href={base || "#top"} className="flex items-baseline gap-3">
 					<span className="font-display text-lg font-medium tracking-[-0.01em] sm:text-xl">Brice Braquin</span>
-					<span className="mono hidden text-[11px] text-fog-faint sm:inline">Full-stack engineer</span>
+					<span className="mono hidden text-[11px] text-fog-faint sm:inline">Software engineer</span>
 				</a>
 
 				<div className="hidden items-center gap-9 text-[15px] text-fog md:flex">
