@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Template of the sharing cards (1200 × 630). ?card=portfolio or ?card=qivoa. See sharing-assets.md. -->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+	body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; background: #1f2739; color: #f4f4f4; font-family: Outfit; }
+	.text { position: absolute; left: 46px; top: 62px; }
+	.eyebrow { color: #72ffc9; font: 500 20px Inter; letter-spacing: 0.18em; }
+	h1 { margin: 26px 0 22px; font-size: 104px; font-weight: 600; line-height: 0.98; letter-spacing: -0.03em; }
+	.lead { color: #72ffc9; font-size: 44px; font-weight: 600; line-height: 1.12; }
+	.more { margin-top: 18px; color: #c9d0dc; font: 400 29px/1.35 Inter; }
+	.foot { position: absolute; left: 46px; bottom: 40px; display: flex; justify-content: space-between; border-top: 1px solid #5b6474; padding-top: 18px; color: #c9d0dc; font: 400 20px Inter; }
+	img { position: absolute; object-fit: cover; border-radius: 18px; }
+</style>
+<body></body>
+<script>
+	const cards = {
+		portfolio: {
+			eyebrow: "PORTFOLIO", name: "Brice<br>Braquin", lead: "Software engineer", more: "Clear interfaces.<br>Whole products.",
+			foot: ["Koblenz, Germany", "bbocho.com"], footWidth: 530,
+			image: "hero-striker.webp", style: "right:40px;top:40px;width:544px;height:550px;object-position:50% 60%",
+		},
+		qivoa: {
+			eyebrow: "CASE STUDY", name: "Qivoa", lead: "Full match in.<br>Highlight reel out.", more: "Edited in the browser.<br>No upload.",
+			foot: ["Built by Brice Braquin", "bbocho.com"], footWidth: 1108,
+			image: "qivoa.webp", style: "right:46px;top:62px;width:690px;height:431px;border:1px solid #5b6474",
+		},
+	}
+	const card = cards[new URLSearchParams(location.search).get("card")]
+	document.body.innerHTML = `<div class="text"><div class="eyebrow">${card.eyebrow}</div><h1>${card.name}</h1><div class="lead">${card.lead}</div><div class="more">${card.more}</div></div>
+		<div class="foot" style="width:${card.footWidth}px"><span>${card.foot[0]}</span><span>${card.foot[1]}</span></div>
+		<img src="../src/assets/${card.image}" style="${card.style}" alt="">`
+</script>

@@ -2,13 +2,11 @@ import { renderToString } from "react-dom/server"
 import App from "./App"
 import Page from "./Page"
 import MyAnnotatorCase from "./pages/MyAnnotatorCase"
-import HighlightsCase from "./pages/HighlightsCase"
 import QivoaCase from "./pages/QivoaCase"
 import ClubSiteKitCase from "./pages/ClubSiteKitCase"
 import { contact } from "./content"
 import portrait from "./assets/hero-striker.webp"
 import annotatorImage from "./assets/annotator.webp"
-import highlightsImage from "./assets/highlights-clips.webp"
 import qivoaImage from "./assets/qivoa.webp"
 import clubSiteKitImage from "./assets/clubsitekit.webp"
 
@@ -17,7 +15,6 @@ import clubSiteKitImage from "./assets/clubsitekit.webp"
 export const routes = [
 	{ path: "/", file: "index.html", component: App, image: portrait, name: "Brice Braquin" },
 	{ path: "/work/my-annotator/", file: "work/my-annotator/index.html", component: MyAnnotatorCase, image: annotatorImage, name: "My Annotator" },
-	{ path: "/work/highlights/", file: "work/highlights/index.html", component: HighlightsCase, image: highlightsImage, name: "Highlights" },
 	{ path: "/work/qivoa/", file: "work/qivoa/index.html", component: QivoaCase, image: qivoaImage, name: "Qivoa" },
 	{ path: "/work/clubsitekit/", file: "work/clubsitekit/index.html", component: ClubSiteKitCase, image: clubSiteKitImage, name: "ClubSiteKit" },
 ]
@@ -44,8 +41,8 @@ export const render = (path: string, renderedAt: string, metadata: Metadata) => 
 				"@id": personId,
 				name: "Brice Braquin",
 				url: home,
-				jobTitle: "Full-stack engineer",
-				description: "Full-stack engineer based in Koblenz, Germany. I design, build and deploy complete products.",
+				jobTitle: "Software engineer",
+				description: "Software engineer based in Koblenz, Germany. I design, build and deploy complete products.",
 				image: new URL(portrait, origin).href,
 				homeLocation: { "@type": "Place", name: "Koblenz, Germany" },
 				sameAs: [contact.github, contact.linkedin],

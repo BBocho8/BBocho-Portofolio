@@ -15,12 +15,12 @@ const brief = [
 ]
 
 const features = [
-	{ title: "Draw on the video", body: "Arrows, rings, zones and freehand over YouTube or your own files, with undo and shortcuts." },
+	{ title: "Draw on the video", body: "Arrows, rings, zones and freehand over YouTube or your own files. Matches on the computer also open without internet." },
+	{ title: "Present the talk", body: "The marked moments play one by one in full screen, in the coach's own order. Each click draws the next mark." },
 	{ title: "Replay links", body: "Share a session that deep-links to the exact moment and mark." },
 	{ title: "Teams and roles", body: "Owner, coach, staff and viewer roles, collaborators and comments per video." },
 	{ title: "Exports", body: "PNG frames, JSON and a printable review sheet for the dressing room." },
-	{ title: "Plans and billing", body: "Free, Coach, Team and Club tiers on Stripe, with referral tracking." },
-	{ title: "Promo videos in code", body: "Landscape, vertical and short promos rendered with Remotion." },
+	{ title: "Plans and billing", body: "Free, Coach and Team plans on Stripe, with referral tracking." },
 ]
 
 const extensionFacts = [
@@ -36,7 +36,7 @@ const decisions = [
 	},
 	{
 		title: "Pivoted to one audience.",
-		body: "It started as a tool for teachers, students and creators. Narrowing to football coaches made the product, the copy and the look sharper. Even the plans are named for who pays: Coach, Team and Club.",
+		body: "It started as a tool for teachers, students and creators. Narrowing to football coaches made the product, the copy and the look sharper. Even the plans are named for who pays: Coach and Team.",
 	},
 	{
 		title: "Audited the copy against the code.",
@@ -204,10 +204,10 @@ const MyAnnotatorCase = () => {
 				</section>
 
 				<section className="container-page pb-20 lg:pb-[120px]">
-					<a href={links.highlightsCase} className="group flex items-center justify-between gap-6 rounded-xl bg-paper p-8 sm:px-14 sm:py-12">
+					<a href={links.qivoaCase} className="group flex items-center justify-between gap-6 rounded-xl bg-paper p-8 sm:px-14 sm:py-12">
 						<div className="flex flex-col gap-2.5">
 							<span className="mono text-ink-muted">Next case study</span>
-							<span className="font-display text-[32px] font-medium tracking-[-0.02em] sm:text-[44px]">Highlights</span>
+							<span className="font-display text-[32px] font-medium tracking-[-0.02em] sm:text-[44px]">Qivoa</span>
 							<span className="text-base text-ink-body">A 4.3 GB match cut into a reel in about two minutes, in the browser.</span>
 						</div>
 						<span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mint text-navy-deep transition-transform duration-200 ease-brand group-hover:translate-x-1 sm:h-[72px] sm:w-[72px]">

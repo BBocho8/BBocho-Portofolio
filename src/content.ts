@@ -7,19 +7,17 @@ export const contact = {
 export const links = {
 	myAnnotator: "https://my-annotator.com",
 	myAnnotatorExtension: "https://chromewebstore.google.com/detail/my-annotator/gpdiihikldjmklohemgleminoaijahob",
-	highlights: "https://highlights.qivoa.app",
 	qivoa: "https://qivoa.app",
 	clubSiteKit: "https://clubsitekit.com",
 	sveTemplate: "https://sve.clubsitekit.com",
 	myAnnotatorCase: "/work/my-annotator/",
-	highlightsCase: "/work/highlights/",
 	qivoaCase: "/work/qivoa/",
 	clubSiteKitCase: "/work/clubsitekit/",
 }
 
-// Measured 2026-10-07: the app's own export on my match file, two runs (2:05 and 2:06), the slower one quoted
-export const highlightsBenchmark = {
-	time: "2:06",
+// Measured 2026-12-26: the live app's own export on my match file, three runs (2:15, 2:21 and 2:22), the slowest one quoted
+export const qivoaBenchmark = {
+	time: "2:22",
 	clips: 65,
 	reel: "14:26",
 	inputSize: "4.3 GB",
@@ -38,9 +36,9 @@ export const getMyAnnotatorMonths = (now: Date) => monthsSince(2025, 2, now)
 
 export const getStats = (now: Date) => [
 	{ value: "300+", label: "active users on My Annotator" },
-	{ value: highlightsBenchmark.time, label: `to cut a ${highlightsBenchmark.inputSize} match into a reel, in the browser` },
+	{ value: qivoaBenchmark.time, label: `to cut a ${qivoaBenchmark.inputSize} match into a reel, in the browser` },
 	{ value: String(getMyAnnotatorMonths(now)), label: "months building and running My Annotator, solo" },
-	{ value: "5", label: "products designed, built and hosted myself since 2025" },
+	{ value: "5", label: "products designed and built myself since 2025" },
 ]
 
 export const archive = [
@@ -62,8 +60,8 @@ export const archive = [
 
 export const toolkit = [
 	{ group: "Interface", items: ["React", "Next.js", "TypeScript", "Tailwind", "Design systems", "Playwright"] },
-	{ group: "Backend and ops", items: ["Node", "Hono", "Postgres", "Prisma", "Payload CMS", "Stripe", "Docker", "Dokploy"] },
-	{ group: "Exploring", items: ["WebCodecs", "Expo", "LLM structured outputs", "Computer vision"], highlight: true },
+	{ group: "Backend and ops", items: ["Node", "Postgres", "Prisma", "Payload CMS", "Stripe", "Docker", "Dokploy"] },
+	{ group: "Exploring", items: ["WebCodecs", "WebGPU", "Expo", "ESP32 firmware", "Computer vision"], highlight: true },
 ]
 
 export const about = [

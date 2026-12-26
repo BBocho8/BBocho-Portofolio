@@ -26,7 +26,7 @@ const Hero = () => {
 					>
 						<span className="chip self-start bg-mint/[0.12] text-mint">
 							<span className="h-[7px] w-[7px] rounded-full bg-mint" />
-							Full-stack · design to deployment
+							Software engineer · design to deployment
 						</span>
 						<h1 className="font-display text-[38px] font-medium leading-[1.06] tracking-[-0.025em] sm:text-[56px] lg:text-[68px] lg:leading-[1.04]">
 							I build clear interfaces <br className="hidden sm:block" />
@@ -52,9 +52,9 @@ const Hero = () => {
 							.
 						</h1>
 						<p className="max-w-[580px] text-base leading-[1.6] text-fog-dim sm:text-[19px]">
-							Full-stack engineer who cares most about the part people touch. At Bonn Consulting since 2024. On my own
-							time I design, build and deploy complete products, from a telestrator for football coaches to an
-							evidence-led assistant for second-hand buyers.
+							Software engineer who cares most about the part people touch. At Bonn Consulting since 2024. On my own time
+							I build full-stack products from design to deployment: a paid web app, a video editor that runs in the
+							browser, and the app and firmware of an LED scoreboard.
 						</p>
 						<div className="flex flex-col gap-3 sm:flex-row">
 							<a href="#work" className="btn-primary shadow-mint-glow">
