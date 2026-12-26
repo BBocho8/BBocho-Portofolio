@@ -183,10 +183,10 @@ const Work = () => {
 							imageSurface="bg-[#E9EDEA]"
 							annotation={
 								<>
-									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 930 82 C 870 90, 820 112, 778 146" className="hidden lg:block">
+									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 930 82 C 870 90, 820 112, 778 146" className="hidden xl:block">
 										<rect x="630" y="154" width="130" height="50" rx="25" fill="none" stroke="#72FFC9" strokeWidth="7" />
 									</MarkLayer>
-									<Mark className="left-[59%] top-[2.5%] hidden whitespace-nowrap lg:block">
+									<Mark className="left-[59%] top-[2.5%] hidden whitespace-nowrap xl:block">
 										<MarkText>Bluetooth LE</MarkText>
 										<MarkNote>From the phone to the board</MarkNote>
 									</Mark>
