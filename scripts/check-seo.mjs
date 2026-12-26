@@ -48,7 +48,15 @@ const collect = async (directory) => {
   }
 }
 await collect('')
-assert.deepEqual([...pages.keys()].sort(), ['/', '/work/clubsitekit/', '/work/highlights/', '/work/my-annotator/', '/work/qivoa/'], 'The homepage and all four case studies must be emitted')
+assert.deepEqual([...pages.keys()].sort(), ['/', '/work/clubsitekit/', '/work/my-annotator/', '/work/qivoa/'], 'The homepage and all three case studies must be emitted')
+
+// A page that moved keeps its old address: search results and shared links still point to it.
+const { redirects } = JSON.parse(await readFile('vercel.json', 'utf8'))
+assert.ok(redirects.some(({ source }) => source === '/work/highlights/'), 'The former Highlights address must redirect')
+for (const { source, destination } of redirects) {
+  assert.ok(!pages.has(source), `${source}: redirects although a page is emitted there`)
+  assert.ok(pages.has(destination), `${source}: redirects to a missing page`)
+}
 
 for (const [path, html] of pages) {
   assert.match(html, /<html lang="en">/)

@@ -4,7 +4,7 @@ React, TypeScript and Vite portfolio hosted on Vercel at https://www.bbocho.com/
 Use Node 24 and install dependencies with npm install.
 
 - npm run dev starts the Vite development server.
-- npm run build typechecks, builds the browser assets, prerenders all five pages and verifies the SEO output.
+- npm run build typechecks, builds the browser assets, prerenders all four pages and verifies the SEO output.
 - npm run preview serves the production output locally.
 - npm run lint checks the source.
 - npm run check:seo rechecks an existing production build.
@@ -38,12 +38,13 @@ references. See [sharing asset notes and generation prompts](docs/sharing-assets
 
 ## Production verification
 
-The four case studies are My Annotator, Highlights, Qivoa and ClubSiteKit. The homepage
+The three case studies are My Annotator, Qivoa and ClubSiteKit. The homepage
 links to each, and their next-case links form a complete browsing loop.
 
-After deployment, verify the five public URLs, /robots.txt and /sitemap.xml.
+After deployment, verify the four public URLs, /robots.txt and /sitemap.xml,
+and that /work/highlights/ redirects to /work/qivoa/.
 In Google Search Console, submit https://www.bbocho.com/sitemap.xml and inspect the
-homepage and all four case studies. Search Console access is needed to confirm Google's
+homepage and all three case studies. Search Console access is needed to confirm Google's
 indexing, selected canonical and Core Web Vitals; local checks cannot establish those.
 Validate deployed JSON-LD with Google's Rich Results Test. Page metadata and valid
 structured data help search engines understand the site, but do not guarantee rankings.

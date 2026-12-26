@@ -2,8 +2,8 @@ import { ReactNode } from "react"
 import { LuArrowUpRight } from "react-icons/lu"
 import annotatorVideoImg from "../assets/annotator-video.webp"
 import clubSiteKitImg from "../assets/clubsitekit.webp"
-import highlightsImg from "../assets/highlights.webp"
 import qivoaImg from "../assets/qivoa.webp"
+import scoreboardImg from "../assets/scoreboard.webp"
 import sveImg from "../assets/sve.webp"
 import { archive, contact, links } from "../content"
 import { Mark, MarkLayer, MarkNote, MarkText } from "./ui/Mark"
@@ -22,7 +22,8 @@ type ProductCardProps = {
 	statusTone: "mint" | "quiet"
 	summary: string
 	stack: string
-	href: string
+	// Missing for a product without a public page
+	href?: string
 	image: string
 	imageAlt: string
 	imageSurface: string
@@ -60,14 +61,16 @@ const ProductCard = ({ name, status, statusTone, summary, stack, href, image, im
 						Read the case study →
 					</a>
 				)}
-				<a
-					href={href}
-					target="_blank"
-					rel="noreferrer"
-					className={caseHref ? "border-b-[1.5px] border-line-strong pb-0.5 font-medium hover:opacity-80" : "link-mint"}
-				>
-					{href.replace("https://", "")} ↗
-				</a>
+				{href && (
+					<a
+						href={href}
+						target="_blank"
+						rel="noreferrer"
+						className={caseHref ? "border-b-[1.5px] border-line-strong pb-0.5 font-medium hover:opacity-80" : "link-mint"}
+					>
+						{href.replace("https://", "")} ↗
+					</a>
+				)}
 			</div>
 		</div>
 	</article>
@@ -101,7 +104,7 @@ const Work = () => {
 								<h3 className="font-display text-[32px] font-medium tracking-[-0.02em] sm:text-[40px]">My Annotator</h3>
 								<p className="text-[17px] leading-[1.6] text-ink-body">
 									A telestrator for football coaches. Paste a match video and draw on it like a TV analyst, no account
-									needed. Share a replay that opens on the exact moment, so players can act on it next session.
+									needed. Present the moments to the team in full screen, then share a replay that opens on the right second.
 								</p>
 							</div>
 							<div className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5">
@@ -146,22 +149,23 @@ const Work = () => {
 					<Reveal className="flex">
 						<ProductCard
 							name="Qivoa"
-							status="Live"
+							status="New"
 							statusTone="mint"
-							summary="Know before you buy. Paste a second-hand listing and get an evidence-led deal dossier: facts, risks, a market price range and what to ask the seller."
-							stack="Expo · React 19 · Hono · Postgres · LLM structured outputs"
+							summary="Turn a full match into a player's highlight reel without uploading a byte. Pick the moments, edit them and let a ring follow the player. Multi-GB video is cut and encoded right in the browser."
+							stack="React · WebCodecs · WebGPU · Web Workers · Offline"
 							href={links.qivoa}
 							caseHref={links.qivoaCase}
 							image={qivoaImg}
-							imageAlt="Qivoa homepage with a deal recommendation for a used console"
-							imageSurface="bg-[#E9EDEA]"
+							imageAlt="Qivoa editing a reel, with a ring around the followed player"
+							imageSurface="bg-navy"
 							annotation={
 								<>
-									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 1000 760 C 1004 738, 1016 720, 1034 708" className="hidden lg:block">
-										<ellipse cx="1069" cy="673" rx="98" ry="30" fill="none" stroke="#72FFC9" strokeWidth="7" />
+									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 880 742 C 820 730, 770 690, 738 624" className="hidden lg:block">
+										<ellipse cx="672" cy="545" rx="88" ry="104" fill="none" stroke="#72FFC9" strokeWidth="7" />
 									</MarkLayer>
-									<Mark className="right-[2%] top-[85%] hidden whitespace-nowrap lg:block">
-										<MarkText>Priced by code, not the LLM</MarkText>
+									<Mark className="left-[55%] top-[77%] hidden whitespace-nowrap lg:block">
+										<MarkText>0 bytes uploaded</MarkText>
+										<MarkNote>Tracked on your own GPU</MarkNote>
 									</Mark>
 								</>
 							}
@@ -169,24 +173,22 @@ const Work = () => {
 					</Reveal>
 					<Reveal className="flex" delay={0.06}>
 						<ProductCard
-							name="Highlights"
-							status="New"
-							statusTone="mint"
-							summary="Turn a full match into a highlight reel without uploading a byte. Multi-GB video is cut and encoded right in the browser, from a Veo list or marks you set live."
-							stack="React · WebCodecs · Web Workers · File System Access"
-							href={links.highlights}
-							caseHref={links.highlightsCase}
-							image={highlightsImg}
-							imageAlt="Highlights start screen with the match video drop zone"
-							imageSurface="bg-navy"
+							name="Scoreboard"
+							status="Prototype"
+							statusTone="quiet"
+							summary="An LED football scoreboard run from a phone. Score, match clock, team names and sponsor images go over Bluetooth, with no internet or account. I wrote the app and the firmware on the board."
+							stack="Expo · React Native · Bluetooth LE · ESP32 · C++"
+							image={scoreboardImg}
+							imageAlt="Scoreboard app on a simulated board: match control with score and timer, and the sponsor image library"
+							imageSurface="bg-[#E9EDEA]"
 							annotation={
 								<>
-									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 96 734 C 88 700, 94 664, 110 642" className="hidden lg:block">
-										<rect x="24" y="584" width="526" height="44" rx="8" fill="none" stroke="#72FFC9" strokeWidth="7" />
+									<MarkLayer viewBox="0 0 1600 900" weight={7} d="M 930 82 C 870 90, 820 112, 778 146" className="hidden lg:block">
+										<rect x="630" y="154" width="130" height="50" rx="25" fill="none" stroke="#72FFC9" strokeWidth="7" />
 									</MarkLayer>
-									<Mark className="left-[2%] top-[81%] hidden lg:block">
-										<MarkText>0 bytes uploaded</MarkText>
-										<MarkNote>Decoded and encoded in a Web Worker</MarkNote>
+									<Mark className="left-[59%] top-[2.5%] hidden whitespace-nowrap lg:block">
+										<MarkText>Bluetooth LE</MarkText>
+										<MarkNote>From the phone to the board</MarkNote>
 									</Mark>
 								</>
 							}
